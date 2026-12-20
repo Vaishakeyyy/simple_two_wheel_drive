@@ -7,3 +7,13 @@ __pycache__/
 .venv/
 venv/
 .env
+# Debug and generated files
+check_cloud.py
+frames_*.gv
+frames_*.pdf
+
+# Editor settings
+.vscode/
+
+# Test files
+contact_test.sdf
