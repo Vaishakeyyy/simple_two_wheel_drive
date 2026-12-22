@@ -1,64 +1,4 @@
 <?xml version="1.0" ?>
-<!--
-  Try inserting a model:
-
-gz service -s /world/empty/create \
---reqtype gz.msgs.EntityFactory \
---reptype gz.msgs.Boolean \
---timeout 300 \
---req 'sdf: '\
-'"<?xml version=\"1.0\" ?>'\
-'<sdf version=\"1.6\">'\
-'<model name=\"spawned_model\">'\
-'<link name=\"link\">'\
-'<visual name=\"visual\">'\
-'<geometry><sphere><radius>1.0</radius></sphere></geometry>'\
-'</visual>'\
-'<collision name=\"visual\">'\
-'<geometry><sphere><radius>1.0</radius></sphere></geometry>'\
-'</collision>'\
-'</link>'\
-'</model>'\
-'</sdf>" '\
-'pose: {position: {z: 10}} '\
-'name: "new_name" '\
-'allow_renaming: true'
-
-  Then try deleting it:
-
-gz service -s /world/empty/remove \
---reqtype gz.msgs.Entity \
---reptype gz.msgs.Boolean \
---timeout 300 \
---req 'name: "new_name" type: MODEL'
-
-  Try inserting a light:
-
-gz service -s /world/empty/create --reqtype gz.msgs.EntityFactory --reptype gz.msgs.Boolean --timeout 300 --req 'sdf: '\
-'"<?xml version=\"1.0\" ?>'\
-'<sdf version=\"1.6\">'\
-'<light name=\"spawned_light\" type=\"directional\">'\
-'<pose>0 0 10 0.1 1.0 0</pose>'\
-'</light>'\
-'</sdf>"'
-
-  Then try deleting it:
-
-gz service -s /world/empty/remove \
---reqtype gz.msgs.Entity \
---reptype gz.msgs.Boolean \
---timeout 300 \
---req 'name: "spawned_light" type: LIGHT'
-
-  Insert a light using a message and allow_renaming:
-
-gz service -s /world/empty/create \
---reqtype gz.msgs.EntityFactory \
---reptype gz.msgs.Boolean \
---timeout 300 \
---req 'allow_renaming: true, light: {name: "spawned_light", type: 2, diffuse: {r: 1}}'
-
--->
 <sdf version="1.6">
   <world name="empty">
     <physics name="1ms" type="ignored">
@@ -81,12 +21,11 @@ gz service -s /world/empty/create \
       filename="gz-sim-contact-system"
       name="gz::sim::systems::Contact">
     </plugin>
-
-
     <plugin filename="gz-sim-sensors-system"
             name="gz::sim::systems::Sensors">
       <render_engine>ogre2</render_engine>
     </plugin>
+
     <light type="directional" name="sun">
       <cast_shadows>true</cast_shadows>
       <pose>0 0 10 0 0 0</pose>
@@ -124,6 +63,104 @@ gz service -s /world/empty/create \
             <diffuse>0.8 0.8 0.8 1</diffuse>
             <specular>0.8 0.8 0.8 1</specular>
           </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- ============ CLOSED ROOM: 8 m x 8 m, walls 1 m tall ============ -->
+    <model name="wall_north">
+      <static>true</static>
+      <pose>0 4 0.5 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>8.2 0.2 1</size></box></geometry></collision>
+        <visual name="visual">
+          <geometry><box><size>8.2 0.2 1</size></box></geometry>
+          <material><ambient>0.6 0.4 0.3 1</ambient><diffuse>0.6 0.4 0.3 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="wall_south">
+      <static>true</static>
+      <pose>0 -4 0.5 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>8.2 0.2 1</size></box></geometry></collision>
+        <visual name="visual">
+          <geometry><box><size>8.2 0.2 1</size></box></geometry>
+          <material><ambient>0.6 0.4 0.3 1</ambient><diffuse>0.6 0.4 0.3 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="wall_east">
+      <static>true</static>
+      <pose>4 0 0.5 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>0.2 8.2 1</size></box></geometry></collision>
+        <visual name="visual">
+          <geometry><box><size>0.2 8.2 1</size></box></geometry>
+          <material><ambient>0.6 0.4 0.3 1</ambient><diffuse>0.6 0.4 0.3 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="wall_west">
+      <static>true</static>
+      <pose>-4 0 0.5 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>0.2 8.2 1</size></box></geometry></collision>
+        <visual name="visual">
+          <geometry><box><size>0.2 8.2 1</size></box></geometry>
+          <material><ambient>0.6 0.4 0.3 1</ambient><diffuse>0.6 0.4 0.3 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- ============ OBSTACLES (give the lidar features to match) ============ -->
+    <model name="box_1">
+      <static>true</static>
+      <pose>2 1.5 0.4 0 0 0.5</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>0.8 0.8 0.8</size></box></geometry></collision>
+        <visual name="visual">
+          <geometry><box><size>0.8 0.8 0.8</size></box></geometry>
+          <material><ambient>0.2 0.5 0.8 1</ambient><diffuse>0.2 0.5 0.8 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="box_2">
+      <static>true</static>
+      <pose>-2.5 2 0.4 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>1.2 0.5 0.8</size></box></geometry></collision>
+        <visual name="visual">
+          <geometry><box><size>1.2 0.5 0.8</size></box></geometry>
+          <material><ambient>0.2 0.5 0.8 1</ambient><diffuse>0.2 0.5 0.8 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cylinder_1">
+      <static>true</static>
+      <pose>-1.5 -2 0.4 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><cylinder><radius>0.35</radius><length>0.8</length></cylinder></geometry></collision>
+        <visual name="visual">
+          <geometry><cylinder><radius>0.35</radius><length>0.8</length></cylinder></geometry>
+          <material><ambient>0.8 0.3 0.2 1</ambient><diffuse>0.8 0.3 0.2 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="box_3">
+      <static>true</static>
+      <pose>2 -2.5 0.4 0 0 -0.4</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>0.6 1.0 0.8</size></box></geometry></collision>
+        <visual name="visual">
+          <geometry><box><size>0.6 1.0 0.8</size></box></geometry>
+          <material><ambient>0.3 0.7 0.3 1</ambient><diffuse>0.3 0.7 0.3 1</diffuse></material>
         </visual>
       </link>
     </model>

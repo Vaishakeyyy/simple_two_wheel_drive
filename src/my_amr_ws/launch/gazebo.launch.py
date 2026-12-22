@@ -30,5 +30,12 @@ def generate_launch_description():
         output='screen',
         parameters=[{'use_sim_time': True}]
     )
+    slam = IncludeLaunchDescription(
+    PythonLaunchDescriptionSource(os.path.join(
+        get_package_share_directory('slam_toolbox'), 'launch', 'online_async_launch.py')),
+    launch_arguments={
+        'slam_params_file': '/home/vaishakeyyy/amr_ws/src/my_amr_ws/config/amr_slam_params.yaml',
+        'use_sim_time': 'true'
+    }.items())
     
-    return LaunchDescription([rsp, gazebo, spawn, c1, c2, bridge])
+    return LaunchDescription([rsp, gazebo, spawn, c1, c2, bridge, slam])
